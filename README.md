@@ -44,9 +44,23 @@ The dataset contains 250 movies with the following columns:
 - `link`: Primary poster image URL (from Google)
 - `link2`: Alternative poster image URL (from Google)
 
-### Dataset Source
+### Dataset Used & Source URL
 
-The dataset is provided as a CSV/JSON file with 250 movies. The images (`link` and `link2`) are Google image URLs for movie posters.
+- **Dataset**: IMDb Top 250 snapshot (November 2024)
+- **Primary source URL**: https://www.imdb.com/chart/top/
+- **Supplemental sources**: Wikipedia and BoxOfficeMojo pages for each title to backfill missing budget/box-office numbers, plus Google Images for poster URLs (`link`/`link2`).
+
+This snapshot lives in `data/movies.json` and mirrors the fields defined above so the static site can stay database-free.
+
+### How It Was Scraped / Generated
+
+1. Pulled the Top 250 table HTML from IMDb using their publicly available chart page and saved it as `data/Movies.csv`.
+2. Enriched each row with financial data (budget/box office) and alt-taglines gathered through a quick Wikipedia + BoxOfficeMojo pass.
+3. Captured two poster URLs per movie from Google Images to guarantee at least one usable poster.
+4. Converted the CSV into JSON via the repository scripts:
+   - `node scripts/convert-csv.js` works with the raw `Movies.csv`.
+   - `node scripts/process-data.js` is a lighter CSV→JSON converter used while iterating.
+5. Dropped the resulting JSON into `data/movies.json`, which is what the Next.js app consumes through `lib/movies.ts`.
 
 ### How to Add Your Dataset
 
@@ -218,6 +232,23 @@ This project is open source and available for use.
 - Design inspiration from Letterboxd, TMDB, and modern design systems
 - Built with Next.js, React, and Tailwind CSS
 - Dataset: Top 250 Movies
+
+## 🧪 Intern Assessment
+
+### 7. Tech Stack & Design Inspiration
+- **Frontend**: Next.js 14 App Router, React 18, TypeScript, Tailwind CSS, and CSS custom properties for light/dark themes.
+- **Tooling**: ESLint, Prettier, PostCSS/Tailwind pipeline, and custom CSV→JSON Node scripts.
+- **Design inspiration**: Letterboxd for typography + stacked cards, Netflix/TMDB hero treatments, and Apple TV+ for the clean gradient header + glassmorphism search controls.
+
+### 8. AI Prompt Examples Used
+- *“Add a new modern style to the search functionality: glassmorphism, search icon, smooth focus states, and a clear button.”*
+- *“Remove the black theme and add a light default theme with a dark-mode toggle in the navigation bar.”*
+- *“Explain how to document the dataset source, scraping steps, and intern assessment details inside the README.”*
+
+### 9. What I Would Improve With Two More Days
+- Add persistent user features (favorites/watchlists stored in localStorage or Supabase) and expose them in the UI.
+- Ship richer accessibility + testing: keyboard-visible focus states everywhere, playwright smoke tests, and Lighthouse tuning.
+- Automate dataset refresh by scripting the IMDb fetch and running it on a schedule (GitHub Action) so the site never drifts from the live Top 250.
 
 ---
 
