@@ -13,7 +13,10 @@ interface MoviePageProps {
 export async function generateStaticParams() {
   const movies = getAllMovies();
   return movies.map((movie) => ({
-    slug: movie.rank.toString() + "-" + movie.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
+    slug:
+      movie.rank.toString() +
+      "-" +
+      movie.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
   }));
 }
 
@@ -95,9 +98,10 @@ export default function MoviePage({ params }: MoviePageProps) {
               <p className="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-4 sm:mb-6">
                 {movie.year} • {movie.run_time}
               </p>
+
               {movie.tagline && (
                 <p className="text-sm sm:text-base md:text-lg italic text-gray-700 dark:text-gray-300 mb-6 sm:mb-8 max-w-2xl">
-                  "{movie.tagline}"
+                  &quot;{movie.tagline}&quot;
                 </p>
               )}
             </div>
@@ -212,4 +216,3 @@ export default function MoviePage({ params }: MoviePageProps) {
     </div>
   );
 }
-
